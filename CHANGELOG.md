@@ -1,5 +1,497 @@
 # CHANGELOG - JiuJitsuJotter
 
+## [0.2.21] - 2025-01-27
+
+### Adicionado
+- **Filtro de Aulas por Chamada** - Mostra apenas aulas sem chamada por padrão
+- **Botão de Filtro Inteligente** - Alterna entre "Sem Chamada" e "Todas"
+- **Verificação de Presenças** - Sistema verifica se aula tem chamada feita
+- **Interface Adaptativa** - Mensagens diferentes baseadas no filtro ativo
+
+### Melhorias na UX
+- **Foco nas Aulas Pendentes** - Por padrão mostra apenas aulas sem chamada
+- **Filtro Visual** - Botão destacado mostra filtro ativo
+- **Contador Inteligente** - Mostra quantas aulas sem chamada vs total
+- **Mensagens Contextuais** - Texto diferente quando não há aulas sem chamada
+
+### Funcionalidades
+- **aulaTemPresencas()** - Verifica se aula tem presenças cadastradas
+- **aplicarFiltro()** - Filtra aulas baseado no estado do filtro
+- **alternarFiltro()** - Alterna entre filtros disponíveis
+- **PresencaService** - Integração para verificar presenças
+
+### Detalhes Técnicos
+- **AulasScreen** - Agora usa filtro por padrão
+- **aulasFiltradas** - Estado separado para aulas filtradas
+- **filtroAtivo** - Controla qual filtro está ativo
+- **useEffect** - Recarrega filtro quando estado muda
+
+## [0.2.20] - 2025-01-27
+
+### Adicionado
+- **Horário Padrão da Turma** - Aulas agora usam automaticamente o horário da turma selecionada
+- **Indicação Visual** - Banner informativo mostra o horário padrão da turma
+- **Flexibilidade Total** - Professor pode alterar horário para aulas especiais
+- **Conversão Inteligente** - Sistema converte horário da turma (string) para Date automaticamente
+
+### Melhorias na UX
+- **Padrão Inteligente** - Horário da turma é usado como padrão nas aulas
+- **Indicação Clara** - Banner azul mostra "Horário padrão da turma: 09:00"
+- **Texto Explicativo** - "Você pode alterar para aulas especiais"
+- **Experiência Fluida** - Professor não precisa redefinir horário toda vez
+
+### Funcionalidades
+- **converterHorarioParaDate()** - Converte horário da turma para Date
+- **Carregamento Automático** - Horário é definido automaticamente ao carregar turma
+- **Validação Robusta** - Fallback para horário atual se conversão falhar
+- **Interface Informativa** - Banner com cor primária e borda destacada
+
+### Detalhes Técnicos
+- **NovaAulaScreen** - Agora usa horário da turma como padrão
+- **carregarTurma()** - Define horário padrão após carregar turma
+- **converterHorarioParaDate()** - Nova função para conversão de horário
+- **Estilos Visuais** - Banner com cor primária e indicação clara
+
+## [0.2.19] - 2025-01-27
+
+### Corrigido
+- **Modal de Cadastro de Turma** - Substituído modal por tela navegável
+- **NovaTurmaScreen** - Criada tela dedicada para cadastro de nova turma
+- **Navegação Consistente** - Agora segue o padrão de telas navegáveis
+- **TurmasScreen Limpo** - Removido código do modal desnecessário
+
+### Adicionado
+- **NovaTurmaScreen** - Tela completa para cadastro de turma
+- **Scroll Automático** - TimePicker com scroll automático
+- **Botão "X" para Teclado** - Fechamento de teclado com overlay
+- **Validações Robustas** - Campos obrigatórios e validações
+
+### Melhorias na UX
+- **Tela Dedicada** - Experiência mais fluida para cadastro
+- **Navegação Padrão** - Botão "Voltar" e navegação consistente
+- **TimePicker Inteligente** - Scroll automático e confirmação
+- **Interface Limpa** - Sem modais, apenas telas navegáveis
+
+### Detalhes Técnicos
+- **TurmasStackNavigator** - Adicionada rota para NovaTurma
+- **TurmasScreen** - Removido modal e código relacionado
+- **NovaTurmaScreen** - Tela completa com validações
+- **Padrão Consistente** - Mesmo padrão de NovaAulaScreen
+
+## [0.2.18] - 2025-01-27
+
+### Adicionado
+- **Limpeza Automática de Dados** - Sistema remove automaticamente aulas com dados corrompidos
+- **Filtros Robustos** - `getAulasByTurma` agora filtra dados inválidos
+- **Logs de Debug Melhorados** - Mais informações para identificar problemas
+- **Função de Manutenção** - `limparDadosCorrompidos()` para limpeza manual
+
+### Melhorias de Segurança
+- **Validação no Serviço** - Dados são validados antes de serem retornados
+- **Filtros Inteligentes** - Remove aulas com `data_aula` inválida automaticamente
+- **Logs Detalhados** - Console.warn para dados corrompidos encontrados
+- **Inicialização Segura** - Limpeza automática na inicialização do app
+
+### Detalhes Técnicos
+- **AulaService.getAulasByTurma** - Agora filtra dados corrompidos
+- **AulaService.limparDadosCorrompidos** - Nova função de manutenção
+- **App.tsx** - Limpeza automática na inicialização
+- **Logs Melhorados** - Mais contexto nos warnings e errors
+
+## [0.2.17] - 2025-01-27
+
+### Corrigido
+- **Invalid Date Final** - Resolvido definitivamente erro "Invalid Date" na tela de Chamada
+- **formatarDataSegura** - Nova função robusta para formatação de datas
+- **Validação Completa** - Todas as funções de data agora são seguras
+- **Status Inteligente** - Sistema de status agora trata dados inválidos graciosamente
+
+### Melhorias de Segurança
+- **Verificação de Data Válida** - `isNaN(data.getTime())` para detectar datas inválidas
+- **Try/Catch Completo** - Todas as operações de data protegidas
+- **Fallbacks Inteligentes** - Status específicos para diferentes tipos de erro
+- **Logs Detalhados** - Console.error com contexto completo
+
+### Novos Status
+- **❓ Sem Data** - Quando data_aula é undefined/null
+- **❌ Data Inválida** - Quando data não pode ser parseada
+- **❌ Erro** - Quando ocorre erro inesperado
+- **📅 Agendada** - Aula futura (funcionando)
+- **📋 Planejada** - Aula passada não finalizada (funcionando)
+
+## [0.2.16] - 2025-01-27
+
+### Corrigido
+- **TypeError: Cannot read property 'split' of undefined** - Resolvido erro de split em valores undefined
+- **formatarData** - Adicionada validação robusta para dados de data inválidos
+- **EditarTurmaScreen** - Proteção contra horário undefined no split
+- **NovaAulaScreen** - Validação adicional para dataISO
+
+### Melhorias de Segurança
+- **Validação de Tipo** - Verifica se dataISO é string antes do split
+- **Try/Catch** - Captura erros de formatação de data
+- **Logs de Debug** - Console.error para identificar dados problemáticos
+- **Fallback Seguro** - Retorna "Data inválida" em caso de erro
+
+### Detalhes Técnicos
+- **AulasScreen** - `formatarData()` agora valida entrada antes do split
+- **EditarTurmaScreen** - Verifica `turma.horario` antes do split
+- **NovaAulaScreen** - Valida `dataISO` após toISOString().split()
+
+## [0.2.15] - 2025-01-27
+
+### Corrigido
+- **Campo data_aula** - Corrigido inconsistência entre `data` e `data_aula` na interface Aula
+- **Invalid Date** - Resolvido erro "Invalid Date" na tela de Chamada
+- **NovaAulaScreen** - Agora salva corretamente como `data_aula`
+- **AulasScreen** - Agora acessa corretamente `data_aula` em vez de `data`
+
+### Detalhes Técnicos
+- **Interface Aula** - Campo correto é `data_aula: string`
+- **NovaAulaScreen** - `createAula` agora usa `data_aula: dataISO`
+- **AulasScreen** - `formatarData(aula.data_aula)` em vez de `aula.data`
+- **AttendanceScreen** - Já estava correto usando `data_aula`
+
+## [0.2.14] - 2025-01-27
+
+### Adicionado
+- **Chamada Antecipada** - Possibilidade de fazer chamada antes da data/horário da aula
+- **Sistema de Status Inteligente** - Status visual das aulas (Agendada, Planejada, Em Andamento, Finalizada)
+- **Aviso de Chamada Antecipada** - Alerta quando professor tenta marcar presença antes da aula
+- **Confirmação Inteligente** - Professor pode confirmar chamada antecipada ou cancelar
+- **Indicadores Visuais** - Cores e ícones diferentes para cada status de aula
+
+### Funcionalidades
+- **Verificação Temporal** - Sistema detecta se aula já aconteceu ou não
+- **Alertas Contextuais** - Avisos específicos para chamadas antecipadas
+- **Status Dinâmico** - Status muda automaticamente baseado na data atual
+- **Flexibilidade Total** - Professor tem controle total sobre quando fazer chamada
+
+### Melhorias na UX
+- **Aviso Visual** - Banner amarelo indica chamada antecipada
+- **Status Colorido** - Cada status tem cor específica para fácil identificação
+- **Confirmação Dupla** - Sistema pergunta antes de marcar presença antecipada
+- **Informações Completas** - Data, horário e local sempre visíveis
+
+### Próximo Passo
+- **Relatórios de Graduação** - Dashboard principal
+- **Cálculo de Frequência** - Quem está apto a graduar
+- **Sistema de Graduação** - Marcar quando aluno gradua
+
+## [0.2.13] - 2025-01-27
+
+### Adicionado
+- **Scroll Automático para Pickers** - Tela rola automaticamente para mostrar pickers
+- **Referência do ScrollView** - Controle programático do scroll
+- **Funções de Fechamento Inteligentes** - Scroll de volta ao topo ao fechar
+- **Posicionamento Otimizado** - Pickers sempre ficam visíveis
+
+### Corrigido
+- **Função fecharTeclado** - Restaurada função que foi removida acidentalmente
+- **Erro de Referência** - `Property 'fecharTeclado' doesn't exist` resolvido
+- **PresencaService.createPresenca** - Corrigido nome da função para `marcarPresenca`
+- **PresencaService.updatePresenca** - Removida função inexistente, usando `marcarPresenca` que já trata ambos os casos
+
+### Funcionalidades
+- **Scroll Automático** - `scrollTo()` para mostrar pickers quando abrem
+- **Posições Específicas** - DatePicker em 60% da altura, TimePicker em 80%
+- **Retorno ao Topo** - Scroll automático para o topo ao fechar pickers
+- **Timeout Inteligente** - Delay de 100ms para garantir renderização
+
+### Melhorias na UX
+- **Pickers Sempre Visíveis** - Nunca ficam escondidos na parte inferior
+- **Scroll Suave** - Transições animadas para melhor experiência
+- **Controle Automático** - Usuário não precisa rolar manualmente
+- **Experiência Fluida** - Abertura e fechamento com scroll inteligente
+
+### Próximo Passo
+- **Relatórios de Graduação** - Dashboard principal
+- **Cálculo de Frequência** - Quem está apto a graduar
+- **Sistema de Graduação** - Marcar quando aluno gradua
+
+## [0.2.12] - 2025-01-27
+
+### Corrigido
+- **Pickers Não Fecham Mais ao Rolar** - Estados temporários para controlar quando salvar
+- **Controle Total do Usuário** - Pickers só fecham quando usuário confirma
+- **Estados Temporários** - `tempDataSelecionada` e `tempHoraSelecionada` para preview
+- **Botões de Confirmação Funcionais** - "Confirmar" realmente salva os valores
+
+### Funcionalidades
+- **Estados Temporários** - Valores são atualizados em tempo real no picker
+- **Confirmação Explícita** - Usuário deve clicar "Confirmar" para salvar
+- **Cancelamento** - "Cancelar" descarta as mudanças temporárias
+- **Preview em Tempo Real** - Usuário vê as mudanças enquanto rola
+
+### Melhorias na UX
+- **Controle Total** - Usuário decide quando salvar ou descartar
+- **Feedback Visual** - Valores mudam em tempo real no picker
+- **Comportamento Intuitivo** - Como outros apps iOS nativos
+- **Sem Perda de Dados** - Cancelar não afeta valores já salvos
+
+### Próximo Passo
+- **Relatórios de Graduação** - Dashboard principal
+- **Cálculo de Frequência** - Quem está apto a graduar
+- **Sistema de Graduação** - Marcar quando aluno gradua
+
+## [0.2.11] - 2025-01-27
+
+### Corrigido
+- **Comportamento iOS dos Pickers** - Pickers não fecham mais ao rolar as colunas
+- **Fechamento Inteligente** - Só fecha quando usuário confirma (event.type === 'set')
+- **Botões de Confirmação iOS** - Botões "Cancelar" e "Confirmar" para iOS
+- **Controle de Estado** - Diferentes comportamentos para iOS e Android
+
+### Funcionalidades
+- **iOS Otimizado** - Pickers ficam abertos enquanto usuário rola
+- **Android Mantido** - Comportamento original do Android preservado
+- **Botões de Ação** - "Cancelar" e "Confirmar" apenas no iOS
+- **Event Type Detection** - Detecta quando usuário realmente confirma
+
+### Melhorias na UX
+- **iOS Nativo** - Comportamento esperado pelos usuários iOS
+- **Controle Total** - Usuário decide quando fechar o picker
+- **Interface Consistente** - Botões de ação apenas quando necessário
+- **Experiência Otimizada** - Cada plataforma com seu comportamento ideal
+
+### Próximo Passo
+- **Relatórios de Graduação** - Dashboard principal
+- **Cálculo de Frequência** - Quem está apto a graduar
+- **Sistema de Graduação** - Marcar quando aluno gradua
+
+## [0.2.10] - 2025-01-27
+
+### Corrigido
+- **DatePicker e TimePicker Simultâneos** - Apenas um picker fica aberto por vez
+- **Fechamento Automático** - Pickers fecham automaticamente após seleção
+- **Botão "X" nos Pickers** - Botão para fechar manualmente cada picker
+- **Controle de Estado** - Funções específicas para abrir cada picker
+
+### Funcionalidades
+- **Apenas Um Picker Aberto** - `abrirDatePicker()` fecha o time picker
+- **Fechamento Inteligente** - `onDateChange()` e `onTimeChange()` sempre fecham
+- **Botão de Fechamento** - "X" em cada picker para fechar manualmente
+- **Interface Limpa** - Pickers com header e título claros
+
+### Melhorias na UX
+- **Controle Total** - Usuário pode fechar pickers quando quiser
+- **Interface Organizada** - Pickers com visual consistente
+- **Sem Sobreposição** - Nunca dois pickers abertos ao mesmo tempo
+- **Experiência Intuitiva** - Comportamento esperado pelos usuários
+
+### Próximo Passo
+- **Relatórios de Graduação** - Dashboard principal
+- **Cálculo de Frequência** - Quem está apto a graduar
+- **Sistema de Graduação** - Marcar quando aluno gradua
+
+## [0.2.9] - 2025-01-27
+
+### Corrigido
+- **Posicionamento do Botão "X"** - Botão agora fica sempre visível acima do teclado
+- **Altura Ajustada** - iOS: 35% da altura, Android: 30% da altura
+- **Padding Aumentado** - Mais espaço para garantir visibilidade do botão
+- **Z-index Otimizado** - Botão sempre fica na frente do teclado
+
+### Funcionalidades
+- **Botão "X" Sempre Visível** - Nunca fica escondido atrás do teclado
+- **Posicionamento Dinâmico** - Altura específica para cada plataforma
+- **Espaço Extra** - Padding aumentado para acomodar o botão
+- **Acessibilidade Garantida** - Usuário sempre consegue fechar o teclado
+
+### Melhorias na UX
+- **iPhone Otimizado** - Botão fica em 35% da altura da tela
+- **Android Otimizado** - Botão fica em 30% da altura da tela
+- **Visibilidade Total** - Botão sempre aparece acima do teclado
+- **Experiência Consistente** - Funciona perfeitamente em ambas as plataformas
+
+### Próximo Passo
+- **Relatórios de Graduação** - Dashboard principal
+- **Cálculo de Frequência** - Quem está apto a graduar
+- **Sistema de Graduação** - Marcar quando aluno gradua
+
+## [0.2.8] - 2025-01-27
+
+### Adicionado
+- **KeyboardAvoidingView na Nova Aula** - Tela sobe automaticamente quando teclado abre
+- **ScrollView Otimizado** - Scroll suave com KeyboardAvoidingView
+- **Posicionamento Inteligente do Botão "X"** - Botão fica acima do teclado
+- **Padding Dinâmico** - Espaço extra para garantir visibilidade do campo
+
+### Funcionalidades
+- **Tela Responsiva** - Ajusta automaticamente quando teclado abre
+- **Campo Sempre Visível** - Campo de texto nunca fica coberto pelo teclado
+- **Botão "X" Posicionado** - Fica acima do teclado em ambas as plataformas
+- **Scroll Automático** - Permite rolar para ver todo o conteúdo
+
+### Melhorias na UX
+- **iPhone Otimizado** - `behavior="padding"` para iOS
+- **Android Otimizado** - `behavior="height"` para Android
+- **Posicionamento Específico** - Botão "X" em posições diferentes por plataforma
+- **Experiência Fluida** - Transições suaves quando teclado abre/fecha
+
+### Próximo Passo
+- **Relatórios de Graduação** - Dashboard principal
+- **Cálculo de Frequência** - Quem está apto a graduar
+- **Sistema de Graduação** - Marcar quando aluno gradua
+
+## [0.2.7] - 2025-01-27
+
+### Corrigido
+- **Botão "X" na Tela de Nova Aula** - Botão flutuante para fechar teclado implementado
+- **Listeners de Teclado** - Detecção automática quando teclado abre/fecha
+- **Overlay Escurecido** - Fundo escurecido quando teclado está aberto
+- **Consistência de UX** - Mesmo comportamento em todas as telas com campos de texto
+
+### Funcionalidades
+- **Botão "X" Funcional** - Fecha o teclado quando pressionado
+- **Overlay Inteligente** - Aparece apenas quando teclado está aberto
+- **Posicionamento Centralizado** - Botão sempre visível no centro da tela
+- **TextInput Otimizado** - `returnKeyType="none"` para evitar conflitos
+
+### Melhorias na UX
+- **iPhone Funcional** - Teclado fecha corretamente na tela de Nova Aula
+- **Consistência Total** - Mesmo comportamento em todas as telas
+- **Acessibilidade** - Botão grande e fácil de tocar
+- **Experiência Padronizada** - UX uniforme em todo o app
+
+### Próximo Passo
+- **Relatórios de Graduação** - Dashboard principal
+- **Cálculo de Frequência** - Quem está apto a graduar
+- **Sistema de Graduação** - Marcar quando aluno gradua
+
+## [0.2.6] - 2025-01-27
+
+### Corrigido
+- **Botão "X" na Tela de Turmas** - Botão flutuante para fechar teclado agora funciona corretamente
+- **Posicionamento do Botão** - Botão centralizado e sempre visível quando teclado está aberto
+- **Condição de Renderização** - Overlay aparece apenas quando teclado está realmente aberto
+- **Consistência de UX** - Mesmo comportamento em todas as telas com modais
+
+### Funcionalidades
+- **Botão "X" Funcional** - Fecha o teclado quando pressionado
+- **Overlay Inteligente** - Aparece apenas quando necessário
+- **Posicionamento Otimizado** - Botão sempre visível no centro da tela
+- **Detecção de Teclado** - Listeners corretos para mostrar/ocultar botão
+
+### Melhorias na UX
+- **iPhone Funcional** - Teclado fecha corretamente na tela de Turmas
+- **Consistência Total** - Mesmo comportamento em todas as telas
+- **Acessibilidade** - Botão grande e fácil de tocar
+- **Experiência Padronizada** - UX uniforme em todo o app
+
+### Próximo Passo
+- **Relatórios de Graduação** - Dashboard principal
+- **Cálculo de Frequência** - Quem está apto a graduar
+- **Sistema de Graduação** - Marcar quando aluno gradua
+
+## [0.2.5] - 2025-01-27
+
+### Corrigido
+- **SafeArea Específico por Plataforma** - Android usa `['top', 'bottom']`, iOS usa apenas `['top']`
+- **iPhone Não Cortado** - iOS mantém comportamento original sem cortes na tela
+- **Android Funcional** - Barra de navegação do Android não sobrepõe mais o menu
+- **Configuração Inteligente** - Cada plataforma tem sua configuração otimizada
+
+### Funcionalidades
+- **SafeArea Condicional** - `Platform.OS === 'android' ? ['top', 'bottom'] : ['top']`
+- **iOS Original** - Mantém comportamento nativo do iPhone
+- **Android Otimizado** - Resolve problema da barra de navegação
+- **TabBar Específica** - Altura e padding diferentes por plataforma
+
+### Melhorias na UX
+- **iPhone Perfeito** - Tela não fica mais cortada no iOS
+- **Android Funcional** - Menu inferior funciona perfeitamente
+- **Plataforma Nativa** - Cada sistema operacional com sua configuração ideal
+- **Experiência Otimizada** - App funciona perfeitamente em ambas as plataformas
+
+### Próximo Passo
+- **Relatórios de Graduação** - Dashboard principal
+- **Cálculo de Frequência** - Quem está apto a graduar
+- **Sistema de Graduação** - Marcar quando aluno gradua
+
+## [0.2.4] - 2025-01-27
+
+### Corrigido
+- **Problema Android SafeArea** - Barra de navegação do Android sobrepondo menu inferior
+- **SafeAreaView Configurado** - `edges={['top', 'bottom']}` para Android e iOS
+- **TabBar Android** - Altura e padding ajustados para Android
+- **Navegação Android** - Menu inferior agora funciona corretamente no Android
+
+### Funcionalidades
+- **SafeArea Completo** - Respeita área segura superior e inferior
+- **TabBar Responsiva** - Altura diferente para Android (9%) vs iOS (8%)
+- **Padding Android** - Padding inferior maior para Android (2% vs 1%)
+- **Compatibilidade Total** - Funciona perfeitamente em Android e iOS
+
+### Melhorias na UX
+- **Android Nativo** - Menu inferior não é mais sobreposto pela barra de navegação
+- **Navegação Funcional** - Clique em "Alunos" não fecha mais a tela
+- **Interface Consistente** - Mesmo comportamento em todas as plataformas
+- **Experiência Otimizada** - App funciona perfeitamente no Android
+
+### Próximo Passo
+- **Relatórios de Graduação** - Dashboard principal
+- **Cálculo de Frequência** - Quem está apto a graduar
+- **Sistema de Graduação** - Marcar quando aluno gradua
+
+## [0.2.3] - 2025-01-27
+
+### Adicionado
+- **Localização Português Brasil** - DatePicker e TimePicker em português
+- **Configuração Global** - LocaleConfig configurado no App.tsx
+- **Dependência react-native-calendars** - Para configuração de localização
+- **Interface Localizada** - Meses, dias e textos em português brasileiro
+
+### Funcionalidades
+- **DatePicker em Português** - Meses e dias em português do Brasil
+- **TimePicker Localizado** - Interface de horário em português
+- **Configuração Global** - Toda a aplicação usa português brasileiro
+- **Textos Nativos** - "Hoje", "Janeiro", "Fevereiro", etc. em português
+
+### Melhorias na UX
+- **Interface Familiar** - Usuários brasileiros se sentem mais confortáveis
+- **Localização Completa** - Todos os componentes de data em português
+- **Experiência Nativa** - Interface como outros apps brasileiros
+- **Consistência Cultural** - Textos e formatos familiares
+
+### Próximo Passo
+- **Relatórios de Graduação** - Dashboard principal
+- **Cálculo de Frequência** - Quem está apto a graduar
+- **Sistema de Graduação** - Marcar quando aluno gradua
+
+## [0.2.2] - 2025-01-27
+
+### Adicionado
+- **Tela de Nova Aula** - Substituição completa do Alert.prompt por tela navegável
+- **DatePicker Integrado** - Seleção de data com componente nativo do React Native
+- **TimePicker Integrado** - Seleção de horário com componente nativo do React Native
+- **Navegação Stack** - AulasStackNavigator para fluxo de telas de aulas
+- **Interface Intuitiva** - Campos de data e hora com visual nativo
+- **Validação de Dados** - Campos obrigatórios e validação de entrada
+- **Auto-refresh** - Lista de aulas recarrega automaticamente após criação
+
+### Funcionalidades
+- **Tela Dedicada** - NovaAulaScreen com interface completa
+- **DatePicker Nativo** - Componente @react-native-community/datetimepicker
+- **TimePicker Nativo** - Seleção de horário com interface nativa
+- **Navegação Nativa** - Botão "← Voltar" para retornar à lista
+- **Informações da Turma** - Mostra dados da turma selecionada
+- **Combinação Data+Hora** - Cria aula com data e horário específicos
+- **Feedback Visual** - Mensagens de sucesso/erro com navegação
+
+### Melhorias na UX
+- **Sem Modais** - Seguindo padrão estabelecido de telas navegáveis
+- **Interface Nativa** - DatePicker e TimePicker com visual do sistema
+- **Teclado Funcional** - Sem problemas de sobreposição do teclado
+- **Navegação Fluida** - Transições suaves entre telas
+- **Validação Intuitiva** - Campos obrigatórios claramente marcados
+- **Experiência Consistente** - Mesmo padrão das outras telas do app
+
+### Próximo Passo
+- **Relatórios de Graduação** - Dashboard principal
+- **Cálculo de Frequência** - Quem está apto a graduar
+- **Sistema de Graduação** - Marcar quando aluno gradua
+
 ## [0.2.1] - 2025-01-27
 
 ### Corrigido
